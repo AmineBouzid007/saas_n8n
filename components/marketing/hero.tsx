@@ -1,0 +1,70 @@
+"use client";
+
+import { motion } from "motion/react";
+import { Container } from "@/components/ui/container";
+import { LinkButton } from "@/components/ui/button";
+import { HeroPreview } from "./hero-preview";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease },
+});
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      {/* Decorative geometry: slow, faint, hidden on small screens to keep mobile light */}
+      <motion.svg
+        aria-hidden
+        viewBox="0 0 100 112"
+        fill="none"
+        className="pointer-events-none absolute -top-28 -right-44 hidden w-[720px] text-sandstone sm:block"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 240, repeat: Infinity, ease: "linear" }}
+      >
+        <path d="M50 4.5L95 30V82L50 107.5L5 82V30Z" stroke="currentColor" strokeWidth="1.2" />
+        <path d="M50 22L80 39V73L50 90L20 73V39Z" stroke="currentColor" strokeWidth="0.8" />
+      </motion.svg>
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute top-24 left-[46%] hidden size-3 rotate-45 border border-accent/70 lg:block"
+        animate={{ y: [0, -10, 0], rotate: [45, 60, 45] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-28">
+        <div>
+          <motion.p {...rise(0)} className="mb-5 text-sm font-medium tracking-wide text-muted-foreground">
+            Clarity before every campaign
+          </motion.p>
+          <motion.h1 {...rise(0.08)} className="text-[2.75rem] sm:text-6xl lg:text-7xl">
+            Better marketing starts with{" "}
+            <span className="relative inline-block whitespace-nowrap">
+              understanding.
+              <motion.span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-1 h-[0.09em] origin-left rounded-full bg-accent"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.7, ease }}
+              />
+            </span>
+          </motion.h1>
+          <motion.p {...rise(0.18)} className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
+            Turn product information into structured advertising strategies with AI that helps you think, not think for you.
+          </motion.p>
+          <motion.div {...rise(0.28)} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <LinkButton href="/sign-up" size="lg" arrow>Start Building Your Strategy</LinkButton>
+            <LinkButton href="/#how-it-works" size="lg" variant="secondary">See How It Works</LinkButton>
+          </motion.div>
+        </div>
+
+        <motion.div {...rise(0.4)}>
+          <HeroPreview />
+        </motion.div>
+      </Container>
+    </section>
+  );
+}

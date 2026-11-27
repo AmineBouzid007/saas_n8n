@@ -22,8 +22,10 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Semantic tokens: light is the default, dark via data-theme="dark" */
-:root {
+/* Semantic tokens: light is the default, dark via data-theme="dark".
+   data-theme="light" re-applies light values inside a dark scope. */
+:root,
+[data-theme="light"] {
   --background: #fbf9f6;
   --foreground: #0f0e0d;
   --surface: #ffffff;

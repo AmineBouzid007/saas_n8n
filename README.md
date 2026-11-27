@@ -2,7 +2,7 @@
 
 **Clarity before every campaign.** Startilo turns product information into structured advertising strategies with AI that helps you think, not think for you. *AI should be an advisor, not an autopilot.*
 
-> Status: early development. Only the design foundation is implemented so far. See [Project status](#project-status).
+> Status: early development. The design foundation and homepage are implemented. See [Project status](#project-status).
 
 ## Stack
 
@@ -32,8 +32,9 @@ Internal design reference: `/design-system` (not linked, `noindex`).
 | Area | State |
 | --- | --- |
 | Design tokens, fonts, logo assets, base components | Done |
-| Public website (home, how it works, about) | Not started |
-| Supabase auth and protected routes | Not started |
+| Homepage (header, hero, philosophy, how it works, features, preview, CTA, footer) | Done |
+| How It Works and About pages | Not started (nav links currently 404) |
+| Supabase auth pages and protected routes | Not started (Sign In / Get Started links currently 404) |
 | Dashboard and product submission | Not started |
 | n8n integration | Blocked, see below |
 
