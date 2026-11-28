@@ -13,7 +13,7 @@ export function Philosophy() {
       <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="mb-4 text-sm font-medium tracking-wide text-muted-foreground">Our philosophy</p>
-          <h2 className="text-4xl sm:text-5xl">AI should be an advisor, not an autopilot.</h2>
+          <h2 className="text-4xl sm:text-5xl">AI should be an <em className="font-normal italic">advisor</em>, not an autopilot.</h2>
           <p className="mt-6 max-w-lg text-lg text-muted-foreground">
             Good advertising starts with knowing your product and your business. Startilo helps you understand both, shows you
             what is still missing, and gives you a structured strategy to think with, so the final call stays yours.

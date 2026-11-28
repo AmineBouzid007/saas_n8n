@@ -93,6 +93,22 @@
   ::selection { background: var(--accent); color: var(--accent-foreground); }
 }
 
+/* Shimmer for loading placeholders: transform-only, so it stays cheap */
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+[data-theme="dark"] .shimmer::after {
+  background: linear-gradient(90deg, transparent, rgb(251 249 246 / 0.12), transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

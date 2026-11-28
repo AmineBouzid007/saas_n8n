@@ -15,6 +15,11 @@ const rise = (delay: number) => ({
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
+      {/* Restrained warm glow behind the preview */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_78%_38%,rgb(255_83_34/0.09),transparent_70%)]"
+      />
       {/* Decorative geometry: slow, faint, hidden on small screens to keep mobile light */}
       <motion.svg
         aria-hidden
@@ -36,13 +41,20 @@ export function Hero() {
 
       <Container className="relative grid items-center gap-14 py-16 sm:py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-28">
         <div>
-          <motion.p {...rise(0)} className="mb-5 text-sm font-medium tracking-wide text-muted-foreground">
+          <motion.p
+            {...rise(0)}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-soft"
+          >
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent" />
+            </span>
             Clarity before every campaign
           </motion.p>
           <motion.h1 {...rise(0.08)} className="text-[2.75rem] sm:text-6xl lg:text-7xl">
             Better marketing starts with{" "}
             <span className="relative inline-block whitespace-nowrap">
-              understanding.
+              <em className="font-normal italic">understanding.</em>
               <motion.span
                 aria-hidden
                 className="absolute inset-x-0 -bottom-1 h-[0.09em] origin-left rounded-full bg-accent"
