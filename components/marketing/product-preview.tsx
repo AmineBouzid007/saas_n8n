@@ -30,7 +30,7 @@ function Row({ label, w }: { label: string; w: string }) {
 }
 
 /** Illustrative layouts only. Labels mirror what the strategy engine produces; no values are shown. */
-function Panel({ index }: { index: number }) {
+export function Panel({ index }: { index: number }) {
   switch (index) {
     case 0:
       return (
@@ -56,7 +56,7 @@ function Panel({ index }: { index: number }) {
     case 1:
       return (
         <div>
-          {[["Product type", "55%"], ["Colors", "40%"], ["Materials", "50%"], ["Visible features", "70%"], ["Not confirmed", "60%"]].map(([l, w]) => (
+          {[["Product type", "55%"], ["Colors", "40%"], ["Materials", "50%"], ["Key features (seen in photo)", "70%"], ["Seller claims", "60%"]].map(([l, w]) => (
             <Row key={l} label={l} w={w} />
           ))}
         </div>
@@ -64,7 +64,7 @@ function Panel({ index }: { index: number }) {
     case 2:
       return (
         <div>
-          {[["Unknown", "65%"], ["Unclear", "50%"], ["Needs your confirmation", "75%"]].map(([l, w]) => (
+          {[["Unclear points", "65%"], ["Size information", "50%"], ["Photo and seller disagree", "75%"]].map(([l, w]) => (
             <Row key={l} label={l} w={w} />
           ))}
         </div>

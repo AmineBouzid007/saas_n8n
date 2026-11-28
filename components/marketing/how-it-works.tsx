@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useSpring } from "motion/react";
 import { Container } from "@/components/ui/container";
+import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/reveal";
 import { STEPS } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -51,6 +52,9 @@ export function HowItWorks() {
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
             Six clear stages. At every one of them you can see what the AI knows, what it does not, and what is still your call.
           </p>
+          <div className="mt-7">
+            <LinkButton href="/how-it-works" variant="secondary" arrow>Explore each stage</LinkButton>
+          </div>
         </Reveal>
 
         <ol ref={list} className="relative">
