@@ -49,6 +49,8 @@ The existing workflow (`workflow.md`, `test` branch of `ovolant_v1.1.0`) is **no
 - **No node accepts answers to the marketing questions**, so "answer questions and continue" is not supported by the current workflow.
 - Review actions (reviewed, revisions requested) have no workflow state and will live in the app's own tables.
 
+Chosen approach for ownership (option A): see `docs/n8n-changes.md` and `supabase/migrations/`. The migration adds `runs.user_id` and read-only policies; it does not touch existing policies.
+
 Still needed before building the integration: the production form URL, the Supabase schema and RLS for `runs`/`outputs`/`logs` (including any user-ownership column), and a decision on how to add an answers entry point.
 
 ## Authentication setup (Supabase)
