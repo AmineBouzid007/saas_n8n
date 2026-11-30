@@ -29,3 +29,6 @@ export function describeEnv() {
     NEXT_PUBLIC_SITE_URL: read("NEXT_PUBLIC_SITE_URL") !== undefined,
   };
 }
+
+/** Server-only. Production URL of the n8n "On form submission" trigger. */
+export const getN8nFormUrl = () => read("N8N_FORM_URL");

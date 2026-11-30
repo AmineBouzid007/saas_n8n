@@ -69,3 +69,12 @@ Local checks so far used a small local stand-in for Supabase's auth API, not a r
 ## Deployment
 
 Vercel-ready (standard Next.js). Environment variables are listed in `.env.example`; set them in the Vercel project settings. The app is **not deployed yet**.
+
+## Product submission (new)
+
+`/dashboard/new` posts the product to the n8n form trigger from the server (`lib/n8n/submit.ts`).
+Set `N8N_FORM_URL` (server-only) to the Production URL of "On form submission".
+
+Not verified against a real n8n yet: the form input names (`field-0`..`field-9`). Run
+`N8N_FORM_URL="<your form url>" node scripts/test-n8n-form.mjs` to print the real names, and fix them in `lib/n8n/submit.ts` if they differ.
+Results are not shown in Startilo yet.
