@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/auth";
+import { getSiteUrl } from "@/lib/env";
 import {
   forgotPasswordSchema,
   resetPasswordSchema,
@@ -21,7 +22,7 @@ const NOT_CONFIGURED = "Sign-in is not available right now. Please try again lat
 const GENERIC = "Something went wrong. Please try again.";
 
 async function getOrigin() {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  const configured = getSiteUrl();
   if (configured) return configured.replace(/\/$/, "");
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host");

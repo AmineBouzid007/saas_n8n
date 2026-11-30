@@ -62,6 +62,8 @@ Still needed before building the integration: the production form URL, the Supab
 
 How it works: `proxy.ts` refreshes the session and redirects signed-out visitors away from `/dashboard`. Private pages also re-check the user on the server. Server actions re-validate every input with Zod. Redirect targets are restricted to same-site paths. No service-role key is used anywhere yet.
 
+Setup check: open `/api/health` on your site. It shows which settings are present (true or false only, never the values). Settings are read when a request happens, so changing them on Vercel does not need a rebuild to take effect for sign-in.
+
 Local checks so far used a small local stand-in for Supabase's auth API, not a real project. A real-project test is still needed.
 
 ## Deployment
