@@ -95,7 +95,10 @@ export async function submitToN8n(fields: ProductFields, photo: File, userId: st
 
   try {
     const res = await fetch(url, { method: "POST", body, signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
-    if (!res.ok) return { ok: false, error: "The analysis service refused the request. Please try again later." };
+    if (!res.ok) {
+      console.error("n8n form submit failed", { status: res.status });
+      return { ok: false, error: `The analysis service refused the request (status ${res.status}). Please try again later.` };
+    }
     return { ok: true };
   } catch (err) {
     const timedOut = err instanceof DOMException && err.name === "TimeoutError";
