@@ -75,6 +75,5 @@ Vercel-ready (standard Next.js). Environment variables are listed in `.env.examp
 `/dashboard/new` posts the product to the n8n form trigger from the server (`lib/n8n/submit.ts`).
 Set `N8N_FORM_URL` (server-only) to the Production URL of "On form submission".
 
-Not verified against a real n8n yet: the form input names (`field-0`..`field-9`). Run
-`N8N_FORM_URL="<your form url>" node scripts/test-n8n-form.mjs` to print the real names, and fix them in `lib/n8n/submit.ts` if they differ.
-Results are not shown in Startilo yet.
+Each submission first loads the form page and matches inputs to the workflow's labels (falls back to `field-0`..`field-9`).
+Only tested against a fake form page so far, not a real n8n. Results are not shown in Startilo yet.

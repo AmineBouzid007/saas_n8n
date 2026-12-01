@@ -5,14 +5,26 @@ import type { ProductFields } from "@/lib/validation/product";
 /**
  * Adapter for the existing n8n "Product launch pack" form trigger.
  *
- * n8n form triggers are not a documented API. A browser posts multipart data whose input names
- * are, as far as we know, "field-0", "field-1", ... in the order the fields are defined in the
- * node. That is NOT verified against the real instance. Run `node scripts/test-n8n-form.mjs`
- * to print the real names, and change them here if they differ. This is the only file to edit.
- *
- * Order of the node's fields (copied from the workflow):
+ * n8n form triggers are not a documented API. A browser loads the form page, then posts
+ * multipart data using each input's `name`. So that we do not guess those names, each submission
+ * first loads the form page and matches inputs to the labels defined in the workflow. If a
+ * label cannot be found, we fall back to "field-0", "field-1", ... (the order in the node).
+ * The fallback is an unverified assumption about n8n. This is the only file that talks to n8n.
  */
-const FIELD_NAME = {
+const LABEL = {
+  productName: "Product name",
+  description: "Description",
+  specs: "Specs",
+  language: "Language",
+  productLink: "Product link",
+  targetCountry: "Target country",
+  salesChannel: "Sales channel",
+  sellingPrice: "Selling price",
+  advertisingBudget: "Advertising budget",
+  photo: "Photo",
+} as const;
+
+const FALLBACK_NAME = {
   productName: "field-0", //        Product name (required)
   description: "field-1", //        Description
   specs: "field-2", //              Specs
@@ -26,6 +38,35 @@ const FIELD_NAME = {
 } as const;
 
 export type SubmitResult = { ok: true } | { ok: false; error: string };
+
+type Key = keyof typeof LABEL;
+
+const clean = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").replace(/\*$/, "").trim().toLowerCase();
+
+/** Reads the form page and returns the input name for each label we know. Missing labels are omitted. */
+async function discoverNames(formUrl: URL): Promise<Partial<Record<Key, string>>> {
+  try {
+    const res = await fetch(formUrl, { signal: AbortSignal.timeout(15_000), cache: "no-store" });
+    if (!res.ok) return {};
+    const html = await res.text();
+    const nameById = new Map<string, string>();
+    for (const m of html.matchAll(/<(?:input|textarea|select)\b[^>]*>/gi)) {
+      const id = /\bid="([^"]*)"/.exec(m[0])?.[1];
+      const name = /\bname="([^"]*)"/.exec(m[0])?.[1];
+      if (name) nameById.set(id ?? name, name);
+    }
+    const found: Partial<Record<Key, string>> = {};
+    for (const m of html.matchAll(/<label\b[^>]*\bfor="([^"]*)"[^>]*>([\s\S]*?)<\/label>/gi)) {
+      const text = clean(m[2]);
+      const name = nameById.get(m[1]);
+      if (!name) continue;
+      for (const key of Object.keys(LABEL) as Key[]) if (LABEL[key].toLowerCase() === text) found[key] = name;
+    }
+    return found;
+  } catch {
+    return {};
+  }
+}
 
 const TIMEOUT_MS = 45_000;
 
@@ -42,11 +83,14 @@ export async function submitToN8n(fields: ProductFields, photo: File, userId: st
   // Fills the hidden "user_id" field described in docs/n8n-changes.md.
   url.searchParams.set("user_id", userId);
 
+  const names = await discoverNames(url);
+  const nameOf = (key: Key) => names[key] ?? FALLBACK_NAME[key];
+
   const body = new FormData();
   for (const key of Object.keys(fields) as (keyof ProductFields)[]) {
-    body.set(FIELD_NAME[key], fields[key]);
+    body.set(nameOf(key), fields[key]);
   }
-  body.set(FIELD_NAME.photo, photo, photo.name || "photo");
+  body.set(nameOf("photo"), photo, photo.name || "photo");
   body.set("user_id", userId);
 
   try {
