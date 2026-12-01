@@ -1,16 +1,25 @@
 import type { Metadata } from "next";
-import { Activity, FolderOpen } from "lucide-react";
+import { Activity } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
 import { EmptyState } from "@/components/app/empty-state";
 import { getUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { RunList, type RunRow } from "@/components/app/run-list";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const user = await getUser();
   const name = typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name.split(" ")[0] : null;
+
+  // Row Level Security already limits this to the signed-in user's own runs.
+  const supabase = await createClient();
+  const { data, error } = supabase
+    ? await supabase.from("runs").select("id, created_at, status, product_name, language").order("created_at", { ascending: false }).limit(10)
+    : { data: null, error: null };
+  const runs = (data ?? []) as RunRow[];
 
   return (
     <div className="space-y-10">
@@ -26,11 +35,9 @@ export default async function DashboardPage() {
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Reveal delay={0.05}>
           <Card className="h-full">
-            <h2 className="text-2xl">Recent projects</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Each project shows its status as it moves through the six stages.</p>
-            <EmptyState icon={<FolderOpen className="size-5" />} title="No projects yet" className="mt-6">
-              Your analyses will appear here with their status once you start one.
-            </EmptyState>
+            <h2 className="text-2xl">Recent analyses</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Your latest product analyses, newest first.</p>
+            <RunList runs={runs} failed={Boolean(error)} />
           </Card>
         </Reveal>
 
