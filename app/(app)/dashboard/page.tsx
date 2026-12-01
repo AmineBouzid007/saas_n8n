@@ -19,6 +19,7 @@ export default async function DashboardPage() {
   const { data, error } = supabase
     ? await supabase.from("runs").select("id, created_at, status, product_name, language").order("created_at", { ascending: false }).limit(10)
     : { data: null, error: null };
+  if (error) console.error("dashboard runs query failed", { code: error.code, message: error.message });
   const runs = (data ?? []) as RunRow[];
 
   return (
@@ -37,7 +38,7 @@ export default async function DashboardPage() {
           <Card className="h-full">
             <h2 className="text-2xl">Recent analyses</h2>
             <p className="mt-1 text-sm text-muted-foreground">Your latest product analyses, newest first.</p>
-            <RunList runs={runs} failed={Boolean(error)} />
+            <RunList runs={runs} failed={error ? { code: error.code, message: error.message } : undefined} />
           </Card>
         </Reveal>
 

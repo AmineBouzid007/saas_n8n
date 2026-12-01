@@ -11,11 +11,17 @@ const tidy = (s: string) => s.replace(/[_-]+/g, " ").replace(/^./, (c) => c.toUp
 const fmt = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso)) + " UTC";
 
-export function RunList({ runs, failed }: { runs: RunRow[]; failed?: boolean }) {
+export function RunList({ runs, failed }: { runs: RunRow[]; failed?: { code?: string; message?: string } }) {
   if (failed) {
     return (
       <EmptyState icon={<CircleAlert className="size-5" />} title="Could not load your analyses" className="mt-6">
         Something went wrong while reading them. Refresh the page to try again.
+        {failed.code || failed.message ? (
+          <span className="mt-2 block break-words font-mono text-xs">
+            {failed.code ? `Code ${failed.code}: ` : ""}
+            {failed.message}
+          </span>
+        ) : null}
       </EmptyState>
     );
   }
