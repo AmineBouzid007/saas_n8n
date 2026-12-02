@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "accent" | "secondary" | "ghost";
+type Variant = "primary" | "accent" | "secondary" | "ghost" | "glass";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
@@ -10,6 +10,7 @@ const variants: Record<Variant, string> = {
   accent: "bg-accent text-accent-foreground hover:brightness-95 border border-transparent",
   secondary: "bg-transparent text-foreground border border-border-strong hover:border-accent hover:bg-surface",
   ghost: "bg-transparent text-foreground border border-transparent hover:bg-muted",
+  glass: "btn-glass",
 };
 const sizes: Record<Size, string> = {
   sm: "h-9 px-3.5 text-sm",

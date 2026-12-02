@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Activity } from "lucide-react";
-import { LinkButton } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
 import { EmptyState } from "@/components/app/empty-state";
 import { getUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { DashboardHero } from "@/components/app/dashboard-hero";
 import { RunList, type RunRow } from "@/components/app/run-list";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -24,14 +24,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-10">
-      <Reveal>
-        <p className="text-sm font-medium text-muted-foreground">Dashboard</p>
-        <h1 className="mt-1 text-4xl sm:text-5xl">{name ? `Welcome, ${name}.` : "Welcome."}</h1>
-        <p className="mt-3 max-w-xl text-lg text-muted-foreground">Start with a product. Startilo will help you understand it before you decide how to advertise it.</p>
-        <div className="mt-6">
-          <LinkButton href="/dashboard/new" size="lg" arrow>New product analysis</LinkButton>
-        </div>
-      </Reveal>
+      <DashboardHero name={name} />
 
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <Reveal delay={0.05}>

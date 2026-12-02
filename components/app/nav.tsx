@@ -22,7 +22,7 @@ function useActive() {
 export function Sidebar({ email }: { email: string }) {
   const isActive = useActive();
   return (
-    <aside data-theme="dark" className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-background p-4 text-foreground lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-black/20 p-4 text-foreground lg:flex">
       <Link href="/dashboard" aria-label="Startilo dashboard" className="px-2 py-3">
         <Logo height={28} />
       </Link>

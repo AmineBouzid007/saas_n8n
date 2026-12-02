@@ -8,6 +8,7 @@ type CardProps = React.ComponentProps<"div"> & {
 export function Card({ className, interactive = false, ...props }: CardProps) {
   return (
     <div
+      data-card=""
       className={cn(
         "rounded-xl border border-border bg-surface p-6 shadow-soft",
         interactive &&

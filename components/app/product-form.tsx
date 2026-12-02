@@ -141,7 +141,7 @@ export function ProductForm() {
       </Row>
       <FormMessage feedback={feedback} />
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" size="lg" loading={pending}>Send to analysis</Button>
+        <Button type="submit" variant="glass" size="lg" loading={pending}>Send to analysis</Button>
         <Link href="/dashboard" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Cancel</Link>
       </div>
       <p className="text-sm text-muted-foreground">Analysis can take a minute or more once it starts. Nothing is published or sent to any ad platform.</p>
