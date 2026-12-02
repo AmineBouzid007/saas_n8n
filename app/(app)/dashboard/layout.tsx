@@ -13,10 +13,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div data-theme="dark" className="relative flex min-h-dvh overflow-x-clip bg-background text-foreground">
-      {/* Warm ambient light */}
+      {/* Soft neutral light: sandstone from the top right, steel from the bottom left */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_75%_0%,rgb(255_83_34/0.14),transparent_70%),radial-gradient(40%_30%_at_10%_100%,rgb(255_83_34/0.06),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_42%_at_78%_0%,rgb(232_228_221/0.09),transparent_70%),radial-gradient(45%_35%_at_8%_100%,rgb(60_59_58/0.55),transparent_70%)]"
       />
       <Sidebar email={user.email ?? ""} />
       <div className="relative min-w-0 flex-1">

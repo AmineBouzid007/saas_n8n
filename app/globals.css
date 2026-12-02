@@ -79,29 +79,29 @@
 }
 
 .btn-glass {
-  color: #fff;
-  background: linear-gradient(180deg, #2b1510 0%, #8f3015 58%, #c64320 100%);
-  border: 1px solid rgb(255 160 120 / 0.42);
+  color: var(--accent-foreground);
+  background: linear-gradient(180deg, #ff7a52 0%, #ff5322 52%, #e8451a 100%);
+  border: 1px solid rgb(255 255 255 / 0.28);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.38),
-    inset 0 -1px 0 rgb(255 83 34 / 0.55),
-    0 0 0 1px rgb(0 0 0 / 0.45),
-    0 10px 32px -8px rgb(255 83 34 / 0.5);
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(15 14 13 / 0.25),
+    0 0 0 1px rgb(15 14 13 / 0.6),
+    0 10px 28px -10px rgb(255 83 34 / 0.45);
   transition: box-shadow 0.25s ease, filter 0.25s ease, transform 0.2s ease;
 }
 .btn-glass:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    inset 0 -1px 0 rgb(255 83 34 / 0.7),
-    0 0 0 1px rgb(0 0 0 / 0.45),
-    0 14px 40px -6px rgb(255 83 34 / 0.65);
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(15 14 13 / 0.3),
+    0 0 0 1px rgb(15 14 13 / 0.6),
+    0 14px 36px -10px rgb(255 83 34 / 0.6);
 }
 
 .pill-glow {
-  background: #1c100c;
-  border: 1px solid rgb(255 83 34 / 0.35);
-  box-shadow: 0 0 24px -6px rgb(255 83 34 / 0.35);
+  background: #1a1918;
+  border: 1px solid rgb(232 228 221 / 0.2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 /* Tilted glass panel with a glowing top edge that fades out at the bottom */
@@ -109,11 +109,11 @@
 .tilt-panel {
   transform: rotateY(-14deg) rotateX(6deg) rotateZ(0.6deg);
   transform-origin: 30% 60%;
-  background: linear-gradient(180deg, rgb(32 22 18 / 0.92), rgb(18 14 12 / 0.7));
-  border: 1px solid rgb(255 150 110 / 0.22);
+  background: linear-gradient(180deg, rgb(36 35 33 / 0.92), rgb(20 19 18 / 0.7));
+  border: 1px solid rgb(232 228 221 / 0.16);
   box-shadow:
-    inset 0 1px 0 rgb(255 120 70 / 0.8),
-    0 -18px 60px -20px rgb(255 83 34 / 0.45),
+    inset 0 1px 0 rgb(232 228 221 / 0.7),
+    0 -18px 60px -24px rgb(232 228 221 / 0.25),
     0 40px 80px -30px rgb(0 0 0 / 0.9);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
@@ -125,7 +125,7 @@
   font-weight: 200;
   letter-spacing: 0.02em;
   line-height: 0.8;
-  color: #4a1c0d;
+  color: #2c2b29;
   font-size: clamp(4.5rem, 13.5vw, 14rem);
   white-space: nowrap;
   user-select: none;
