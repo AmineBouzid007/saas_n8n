@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { FilePlus2, LayoutDashboard, LogOut, Settings } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { signOutAction } from "@/app/(auth)/actions";
+import { ThemeToggle } from "@/components/app/theme-scope";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
@@ -22,7 +23,7 @@ function useActive() {
 export function Sidebar({ email }: { email: string }) {
   const isActive = useActive();
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-black/20 p-4 text-foreground lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-surface/50 p-4 dark:bg-black/20 text-foreground lg:flex">
       <Link href="/dashboard" aria-label="Startilo dashboard" className="px-2 py-3">
         <Logo height={28} />
       </Link>
@@ -48,8 +49,9 @@ export function Sidebar({ email }: { email: string }) {
 
       <div className="border-t border-border pt-4">
         <p className="truncate px-3 text-xs text-muted-foreground" title={email}>{email}</p>
+        <ThemeToggle withLabel className="mt-2 h-11 w-full px-3" />
         <form action={signOutAction}>
-          <button type="submit" className="mt-2 flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+          <button type="submit" className="mt-1 flex h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
             <LogOut className="size-4" aria-hidden /> Sign out
           </button>
         </form>
@@ -64,11 +66,14 @@ export function MobileNav() {
     <>
       <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-md lg:hidden">
         <Link href="/dashboard" aria-label="Startilo dashboard"><Logo height={26} /></Link>
+        <div className="flex items-center">
+        <ThemeToggle className="size-11 justify-center" />
         <form action={signOutAction}>
           <button type="submit" aria-label="Sign out" className="grid size-11 place-items-center rounded-md text-muted-foreground hover:text-foreground">
             <LogOut className="size-5" />
           </button>
         </form>
+        </div>
       </header>
 
       <nav aria-label="Dashboard" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">

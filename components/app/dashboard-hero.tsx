@@ -17,7 +17,7 @@ export function DashboardHero({ name }: { name: string | null }) {
   return (
     <section className="relative grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-6">
       <div>
-        <motion.p {...rise(0, 8)} className="pill-glow inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-sandstone">
+        <motion.p {...rise(0, 8)} className="pill-glow inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground/80">
           <Sparkles className="size-3.5 text-accent" aria-hidden /> Your workspace
         </motion.p>
         <motion.h1 {...rise(0.08)} className="mt-5 text-5xl sm:text-6xl">
@@ -57,7 +57,7 @@ export function DashboardHero({ name }: { name: string | null }) {
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 + i * 0.07, ease }}
-                className="flex items-center gap-3 rounded-lg border border-border bg-white/[0.03] px-3 py-2.5 text-sm"
+                className="flex items-center gap-3 rounded-lg border border-border bg-foreground/[0.04] px-3 py-2.5 text-sm"
               >
                 <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent/15 font-serif text-xs text-accent">{i + 1}</span>
                 <span>{s.title}</span>
