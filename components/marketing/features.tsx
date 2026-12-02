@@ -1,7 +1,7 @@
 import { Check, Clock } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
 import { Reveal } from "@/components/motion/reveal";
+import { Spotlight } from "@/components/motion/spotlight";
 import { CURRENT_FEATURES, PLANNED_FEATURES } from "@/lib/content";
 
 export function Features() {
@@ -21,11 +21,11 @@ export function Features() {
           <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CURRENT_FEATURES.map((f, i) => (
               <Reveal as="li" key={f.title} delay={(i % 3) * 0.08} className="group">
-                <Card interactive className="h-full">
+                <Spotlight className="h-full">
                   <Check className="size-5 text-accent transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
                   <h4 className="mt-4 font-serif text-xl">{f.title}</h4>
                   <p className="mt-2 text-muted-foreground">{f.body}</p>
-                </Card>
+                </Spotlight>
               </Reveal>
             ))}
           </ul>

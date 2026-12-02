@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Container } from "@/components/ui/container";
 import { LinkButton } from "@/components/ui/button";
 import { HeroPreview } from "./hero-preview";
+import { SplitWords } from "@/components/motion/split-words";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const rise = (delay: number) => ({
@@ -51,8 +52,8 @@ export function Hero() {
             </span>
             Clarity before every campaign
           </motion.p>
-          <motion.h1 {...rise(0.08)} className="text-[2.75rem] sm:text-6xl lg:text-7xl">
-            Better marketing starts with{" "}
+          <h1 className="text-[2.75rem] sm:text-6xl lg:text-7xl">
+            <SplitWords text="Better marketing starts with" start={0.1} />{" "}
             <span className="relative inline-block whitespace-nowrap">
               <em className="font-normal italic">understanding.</em>
               <motion.span
@@ -63,7 +64,7 @@ export function Hero() {
                 transition={{ duration: 0.9, delay: 0.7, ease }}
               />
             </span>
-          </motion.h1>
+          </h1>
           <motion.p {...rise(0.18)} className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
             Turn product information into structured advertising strategies with AI that helps you think, not think for you.
           </motion.p>

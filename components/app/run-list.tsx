@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import { CircleAlert, FolderOpen } from "lucide-react";
 import { EmptyState } from "@/components/app/empty-state";
 
@@ -33,9 +36,9 @@ export function RunList({ runs, failed }: { runs: RunRow[]; failed?: { code?: st
     );
   }
   return (
-    <ul className="mt-6 divide-y divide-border rounded-lg border border-border">
+    <motion.ul initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.06 } } }} className="mt-6 divide-y divide-border rounded-lg border border-border">
       {runs.map((r) => (
-        <li key={r.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5">
+        <motion.li key={r.id} variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } } }} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5">
           <div className="min-w-0">
             <p className="truncate font-medium">{r.product_name || "Untitled product"}</p>
             <p className="text-sm text-muted-foreground">
@@ -44,8 +47,8 @@ export function RunList({ runs, failed }: { runs: RunRow[]; failed?: { code?: st
             </p>
           </div>
           <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{r.status ? tidy(r.status) : "No status"}</span>
-        </li>
+        </motion.li>
       ))}
-    </ul>
+    </motion.ul>
   );
 }
